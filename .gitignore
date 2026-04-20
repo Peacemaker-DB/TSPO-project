@@ -1,3 +1,6 @@
+# ========================
+# GitHub
+# ========================
 /vendor/
 node_modules/
 npm-debug.log
@@ -16,7 +19,6 @@ public_html/storage
 public_html/hot
 
 storage/*.key
-.env
 Homestead.yaml
 Homestead.json
 /.vagrant
@@ -28,3 +30,62 @@ Homestead.json
 .env.production
 .phpactor.json
 auth.json
+
+# ========================
+# Конфиденциальные данные
+# ========================
+.env
+.env.*
+!.env.example
+# JWT ключи
+*.pem
+*.key
+*.crt
+jwt/
+secrets/
+# Конфиги почты / БД 
+config/mail.php
+config/database.php
+
+# ========================
+# PHP / Composer
+# ========================
+/vendor/
+composer.phar
+composer.lock
+
+# ========================
+# Базы данных / MySQL
+# ========================
+*.sqlite
+*.sqlite3
+*.db
+*.sql.gz
+
+# ========================
+# Среда разработки
+# ========================
+.idea/
+.vscode/
+*.sublime-*
+
+# ========================
+# Docker
+# ========================
+docker-compose.override.yml
+.env.docker
+data/
+mysql/
+postgres/
+db_data/
+
+# ========================
+# Логи и временные файлы фреймворков
+# ========================
+/storage/*.key
+/storage/logs/
+/storage/framework/cache/
+/storage/framework/sessions/
+/storage/framework/views/
+/bootstrap/cache/
+/wp-content/uploads/   # если вдруг WordPress
