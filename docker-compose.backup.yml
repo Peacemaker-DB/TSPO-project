@@ -1,0 +1,53 @@
+services:
+
+  db:
+    image: mysql:8.0
+    container_name: mysql-db
+    ports:
+      - "33060:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: your_db
+      MYSQL_USER: laravel
+      MYSQL_PASSWORD: secret
+    volumes:
+      - dbdata:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: laravel-app
+    working_dir: /var/www/html
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/var/www/html
+    depends_on:
+      - db
+    environment:
+      - DB_HOST=db
+      - DB_PORT=3306
+      - DB_DATABASE=your_db
+      - DB_USERNAME=laravel
+      - DB_PASSWORD=secret
+
+  frontend:
+    build:
+      context: ./react-laravel-front
+    container_name: react-frontend
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./react-laravel-front:/app
+    working_dir: /app
+    stdin_open: true
+    tty: true
+    command: npm start
+
+volumes:
+  dbdata:

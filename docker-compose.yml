@@ -13,32 +13,143 @@ services:
     volumes:
       - dbdata:/var/lib/mysql
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot"]
       interval: 10s
       timeout: 5s
       retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: redis-queue
+    ports:
+      - "63790:6379"
+
   app:
     build:
-      context: .
+      context: ./monolith
       dockerfile: Dockerfile
     container_name: laravel-app
     working_dir: /var/www/html
     ports:
       - "8000:8000"
     volumes:
-      - .:/var/www/html
+      - ./monolith:/var/www/html
     depends_on:
-      - db
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
     environment:
       - DB_HOST=db
       - DB_PORT=3306
       - DB_DATABASE=your_db
       - DB_USERNAME=laravel
       - DB_PASSWORD=secret
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - INTERNAL_SERVICE_TOKEN=local-dev-service-token
+
+  gateway-service:
+    build:
+      context: ./gateway-service
+      dockerfile: Dockerfile
+    container_name: gateway-service
+    working_dir: /var/www/html
+    ports:
+      - "8001:8000"
+    volumes:
+      - ./gateway-service:/var/www/html
+    depends_on:
+      - app
+      - parser-service
+      - analytics-service
+    environment:
+      - APP_ENV=local
+      - APP_DEBUG=true
+      - APP_URL=http://localhost:8001
+      - PARSER_SERVICE_URL=http://parser-service:8000
+      - ANALYTICS_SERVICE_URL=http://analytics-service:8000
+      - INTERNAL_SERVICE_TOKEN=local-dev-service-token
+
+  parser-service:
+    build:
+      context: ./parser-service
+      dockerfile: Dockerfile
+    container_name: parser-service
+    working_dir: /var/www/html
+    ports:
+      - "8002:8000"
+    volumes:
+      - ./parser-service:/var/www/html
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    environment:
+      - APP_ENV=local
+      - APP_DEBUG=true
+      - APP_URL=http://localhost:8002
+      - DB_CONNECTION=mysql
+      - DB_HOST=db
+      - DB_PORT=3306
+      - DB_DATABASE=reviews_services_db
+      - DB_USERNAME=laravel
+      - DB_PASSWORD=secret
+      - QUEUE_CONNECTION=redis
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - MONOLITH_INTERNAL_URL=http://app:8000
+      - INTERNAL_SERVICE_TOKEN=local-dev-service-token
+
+  analytics-service:
+    build:
+      context: ./analytics-service
+      dockerfile: Dockerfile
+    container_name: analytics-service
+    working_dir: /var/www/html
+    ports:
+      - "8003:8000"
+    volumes:
+      - ./analytics-service:/var/www/html
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+      nlp-service:
+        condition: service_started
+    environment:
+      - APP_ENV=local
+      - APP_DEBUG=true
+      - APP_URL=http://localhost:8003
+      - DB_CONNECTION=mysql
+      - DB_HOST=db
+      - DB_PORT=3306
+      - DB_DATABASE=reviews_services_db
+      - DB_USERNAME=laravel
+      - DB_PASSWORD=secret
+      - QUEUE_CONNECTION=redis
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - MONOLITH_INTERNAL_URL=http://app:8000
+      - NLP_SERVICE_URL=http://nlp-service:8000
+      - INTERNAL_SERVICE_TOKEN=local-dev-service-token
+
+  nlp-service:
+    build:
+      context: ./nlp-service
+      dockerfile: Dockerfile
+    container_name: nlp-service
+    working_dir: /app
+    ports:
+      - "8004:8000"
+    volumes:
+      - ./nlp-service:/app
 
   frontend:
     build:
-      context: ./react-laravel-front
+      context: ./monolith/react-laravel-front
     container_name: react-frontend
     ports:
       - "3000:3000"
@@ -51,3 +162,32 @@ services:
 
 volumes:
   dbdata:
+
+# ИНСТРУКЦИЯ ПРОВЕРКИ:
+#
+# 1. Запустить:
+#    docker compose up --build
+#
+# 2. Проверить монолит:
+#    http://localhost:8000
+#
+# 3. Проверить frontend:
+#    http://localhost:3000
+#
+# 4. Проверить Gateway:
+#    http://localhost:8001/api/health
+#
+# 5. Проверить Parser:
+#    http://localhost:8002/api/health
+#
+# 6. Проверить Analytics:
+#    http://localhost:8003/api/health
+#
+# 7. Проверить NLP:
+#    http://localhost:8004/health
+#
+# 8. Проверить Redis:
+#    docker compose exec redis redis-cli ping
+#
+#    Ожидаемый ответ:
+#    PONG
