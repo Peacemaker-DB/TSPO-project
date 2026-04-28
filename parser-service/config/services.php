@@ -31,4 +31,25 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    'internal' => [
+        'token' => env('INTERNAL_SERVICE_TOKEN'),
+    ],
 ];
+/*
+ИНСТРУКЦИЯ ПРОВЕРКИ:
+
+1. В docker-compose.yml у parser-service уже должно быть:
+   INTERNAL_SERVICE_TOKEN=local-dev-service-token
+
+2. Выполнить:
+   docker compose exec parser-service php artisan config:clear
+
+3. Проверить:
+   docker compose exec parser-service php artisan tinker
+
+4. В tinker:
+   config('services.internal.token');
+
+5. Ожидаемый ответ:
+   local-dev-service-token
+*/

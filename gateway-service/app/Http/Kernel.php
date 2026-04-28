@@ -63,5 +63,19 @@ class Kernel extends HttpKernel
         'signed' => \App\Http\Middleware\ValidateSignature::class,
         'throttle' => \Illuminate\Routing\Middleware\ThrottleRequests::class,
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
-    ];
+        'service.token' => \App\Http\Middleware\VerifyServiceToken::class,
+        ];
 }
+
+/*
+ИНСТРУКЦИЯ ПРОВЕРКИ:
+
+1. Выполнить:
+
+   docker compose exec gateway-service php artisan route:list
+
+2. Если ошибок нет, middleware зарегистрирован.
+
+3. Если в твоём Kernel.php вместо middlewareAliases используется routeMiddleware,
+   добавь эту же строку туда.
+*/
