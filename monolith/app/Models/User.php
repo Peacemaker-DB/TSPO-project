@@ -2,31 +2,36 @@
 
 namespace App\Models;
 
+// use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
 use Tymon\JWTAuth\Contracts\JWTSubject;
-use Illuminate\Notifications\Notifiable;
-use Illuminate\Support\Facades\Mail;
-use App\Mail\NewRestaurantRegistered;
-use App\Mail\WelcomeRestaurant;
 use Illuminate\Foundation\Auth\User as Authenticatable;
-class Restaurant extends Authenticatable implements JWTSubject
-{
-    use HasFactory;
-    use Notifiable;
+use Illuminate\Notifications\Notifiable;
+use Laravel\Sanctum\HasApiTokens;
+use App\Mail\NewUserRegistered;
+use App\Mail\WelcomeUser;
 
-    protected $table = "restaurant";
+class User extends Authenticatable implements JWTSubject
+{
+    use HasApiTokens, HasFactory, Notifiable;
+
+    /**
+     * The attributes that are mass assignable.
+     *
+     * @var array<int, string>
+     */
+    protected $table = "users";
     protected $primaryKey = "id";
     protected $fillable = [
         'id',
         'name',
         'phone_number',
-        'email',
         'role',
+        'email',
         'password',
-        'about'
     ];
-        /**
+
+    /**
      * The attributes that should be hidden for serialization.
      *
      * @var array<int, string>
@@ -59,4 +64,21 @@ class Restaurant extends Authenticatable implements JWTSubject
     {
         return [];
     }
+
+    public function reviews()
+    {
+        return $this->hasMany(Review::class, 'user_id', 'id');
+    }
 }
+
+/*
+ИНСТРУКЦИЯ ПРОВЕРКИ:
+
+1. Проверка через tinker:
+   docker compose exec app php artisan tinker
+
+2. Затем:
+   App\Models\User::find(1)?->reviews;
+
+3. Если пользователь с id=1 существует, команда должна вернуть коллекцию его отзывов.
+*/

@@ -29,8 +29,8 @@ class AuthController extends Controller
 
         $token = JWTAuth::fromUser($user);
 
-        Mail::to($user->email)->send(new WelcomeUser($user));
-        Mail::to(env('ADMIN_EMAIL'))->send(new NewUserRegistered($user));
+        // Mail::to($user->email)->send(new WelcomeUser($user));
+        // Mail::to(env('ADMIN_EMAIL'))->send(new NewUserRegistered($user));
 
         return $this->respondWithToken($token);
     }

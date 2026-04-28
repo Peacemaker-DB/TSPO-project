@@ -65,6 +65,7 @@ class Kernel extends HttpKernel
         'signed' => \App\Http\Middleware\ValidateSignature::class,
         'throttle' => \Illuminate\Routing\Middleware\ThrottleRequests::class,
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
+        'service.token' => \App\Http\Middleware\VerifyServiceToken::class,
     ];
 
     protected $routeMiddleware = [
@@ -73,3 +74,15 @@ class Kernel extends HttpKernel
         'jwt.refresh' => \Tymon\JWTAuth\Http\Middleware\RefreshToken::class,
         ];
 }
+
+/*
+ИНСТРУКЦИЯ ПРОВЕРКИ:
+
+1. Выполнить:
+   docker compose exec app php artisan route:list
+
+2. Если ошибок нет, middleware зарегистрирован.
+
+3. Если в твоём Kernel.php нет middlewareAliases, а есть routeMiddleware,
+   добавь эту же строку в routeMiddleware.
+*/
