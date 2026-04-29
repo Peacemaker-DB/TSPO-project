@@ -13,7 +13,7 @@ COPY . .
 
 RUN composer install
 
-CMD ["php", "artisan", "serve", "--host=0.0.0.0", "--port=8000"]
+CMD ["sh", "-c", "php artisan migrate --force --seed && php artisan serve --host=0.0.0.0 --port=8000"]
 
 # ИНСТРУКЦИЯ ПРОВЕРКИ:
 #
