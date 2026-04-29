@@ -82,28 +82,41 @@ class GatewayProxyController extends Controller
     }
 
     private function filteredHeaders(Request $request): array
-    {
-        $excludedHeaders = [
-            'host',
-            'content-length',
-            'connection',
-            'accept-encoding',
-        ];
+{
+    $excludedHeaders = [
+        'host',
+        'content-length',
+        'connection',
+        'accept-encoding',
 
-        $headers = [];
+        // Входящий токен не пробрасываем как есть.
+        // Gateway сам добавит внутренний service-token ниже.
+        'x-service-token',
+    ];
 
-        foreach ($request->headers->all() as $name => $values) {
-            if (in_array(strtolower($name), $excludedHeaders, true)) {
-                continue;
-            }
+    $headers = [];
 
-            $headers[$name] = implode(', ', $values);
+    foreach ($request->headers->all() as $name => $values) {
+        if (in_array(strtolower($name), $excludedHeaders, true)) {
+            continue;
         }
 
-        $headers['X-Gateway-Service'] = 'gateway-service';
-
-        return $headers;
+        $headers[$name] = implode(', ', $values);
     }
+
+    /*
+     * ВАЖНО:
+     * Gateway сначала сам проверяет X-Service-Token во входящем запросе.
+     * После этого Gateway обращается к Parser/Analytics как внутренний сервис
+     * и сам добавляет X-Service-Token для downstream-сервисов.
+     *
+     * Это надёжнее, чем просто пробрасывать пользовательский заголовок дальше.
+     */
+    $headers['X-Service-Token'] = config('services.internal.token');
+    $headers['X-Gateway-Service'] = 'gateway-service';
+
+    return $headers;
+}
 
     private function requestHasBody(Request $request): bool
     {
