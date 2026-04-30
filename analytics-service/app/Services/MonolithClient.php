@@ -25,7 +25,7 @@ class MonolithClient
 
     public function restaurantReviews(int $restaurantId): array
     {
-        $response = Http::timeout(15)
+        $response = Http::timeout(60)
             ->acceptJson()
             ->withHeaders($this->headers())
             ->get($this->url("/api/internal/restaurants/{$restaurantId}/reviews"));

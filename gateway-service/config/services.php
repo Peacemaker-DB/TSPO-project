@@ -37,7 +37,7 @@ return [
 
     'microservices' => [
         'parser' => env('PARSER_SERVICE_URL', 'http://parser-service:8000'),
-        'analytics' => env('ANALYTICS_SERVICE_URL', 'http://analytics-service:8000'),
+        'analytics' => env('ANALYTICS_SERVICE_URL', 'http://host.docker.internal:8003'),
     ],
 ];
 /*

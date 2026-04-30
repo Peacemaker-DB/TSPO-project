@@ -4,7 +4,7 @@ services:
     image: mysql:8.0
     container_name: mysql-db
     ports:
-      - "33060:3306"
+      - "33061:3306"
     environment:
       MYSQL_ROOT_PASSWORD: root
       MYSQL_DATABASE: your_db
@@ -12,7 +12,6 @@ services:
       MYSQL_PASSWORD: secret
     volumes:
     - dbdata:/var/lib/mysql
-    - ./docker/mysql/init:/docker-entrypoint-initdb.d
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot"]
       interval: 10s
@@ -63,13 +62,14 @@ services:
     depends_on:
       - app
       - parser-service
-      - analytics-service
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     environment:
       - APP_ENV=local
       - APP_DEBUG=true
       - APP_URL=http://localhost:8001
       - PARSER_SERVICE_URL=http://parser-service:8000
-      - ANALYTICS_SERVICE_URL=http://analytics-service:8000
+      - ANALYTICS_SERVICE_URL=http://host.docker.internal:8003
       - INTERNAL_SERVICE_TOKEN=local-dev-service-token
 
   parser-service:
