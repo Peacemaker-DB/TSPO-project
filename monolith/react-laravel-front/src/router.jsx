@@ -29,6 +29,14 @@ import DishesFormRestaurant from "./views/rerstaurant/DishesFormRestaurant.jsx";
 import IngredientFormRestaurant from "./views/rerstaurant/IngredientFormRestaurant.jsx";
 import RestaurantLayout from "./components/RestaurantLayout.jsx";
 import NoRegistration from "./views/NoRegistration.jsx";
+<<<<<<< Updated upstream:monolith/react-laravel-front/src/router.jsx
+=======
+import ReviewSources from "./views/admin/ReviewSources.jsx";
+import AnalysisCriteria from "./views/admin/AnalysisCriteria.jsx";
+import RestaurantAnalytics from "./views/admin/RestaurantAnalytics.jsx";
+import RestaurantAnalyticsR from "./views/rerstaurant/RestaurantAnalytics.jsx";
+import ClientRestaurantReviews from "./views/client/ClientRestaurantReviews.jsx";
+>>>>>>> Stashed changes:react-laravel-front/src/router.jsx
 
 const router = createBrowserRouter([
   {
@@ -78,6 +86,10 @@ const router = createBrowserRouter([
     path: '/client',
     element: <ClientLayout />,
     children: [
+      {
+        path: 'restaurants/:restaurantId/reviews',
+        element: <ClientRestaurantReviews />
+      },
       {
         path: 'profile',
         element: <ProfileClient />

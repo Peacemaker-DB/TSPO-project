@@ -82,6 +82,8 @@ services:
       - "8002:8000"
     volumes:
       - ./parser-service:/var/www/html
+      - parser_node_modules:/var/www/html/node_modules
+      - parser_playwright_cache:/root/.cache/ms-playwright
     depends_on:
       db:
         condition: service_healthy
@@ -163,6 +165,7 @@ services:
 
 volumes:
   dbdata:
+<<<<<<< Updated upstream
 
 # ИНСТРУКЦИЯ ПРОВЕРКИ:
 #
@@ -192,3 +195,35 @@ volumes:
 #
 #    Ожидаемый ответ:
 #    PONG
+=======
+  parser_node_modules:
+  parser_playwright_cache:
+    # ИНСТРУКЦИЯ ПРОВЕРКИ:
+    #
+    # 1. Запустить:
+    #    docker compose up --build
+    #
+    # 2. Проверить монолит:
+    #    http://localhost:8000
+    #
+    # 3. Проверить frontend:
+    #    http://localhost:3000
+    #
+    # 4. Проверить Gateway:
+    #    http://localhost:8001/api/health
+    #
+    # 5. Проверить Parser:
+    #    http://localhost:8002/api/health
+    #
+    # 6. Проверить Analytics:
+    #    http://localhost:8003/api/health
+    #
+    # 7. Проверить NLP:
+    #    http://localhost:8004/health
+    #
+    # 8. Проверить Redis:
+    #    docker compose exec redis redis-cli ping
+    #
+    #    Ожидаемый ответ:
+    #    PONG
+>>>>>>> Stashed changes

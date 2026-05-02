@@ -678,4 +678,192 @@ textarea.input {
 .table-wrapper table {
   width: max-content;
   min-width: 600px;
+<<<<<<< Updated upstream:monolith/react-laravel-front/src/styles.css
+=======
+}
+
+/* === Microservices / Reviews / Analytics === */
+
+.microservice-hint {
+  margin-top: calc(var(--spacing-unit) * 2);
+  color: #666;
+  font-size: 0.95rem;
+}
+
+.microservice-hint code {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 4px 6px;
+  background: var(--background);
+  border-radius: 4px;
+  font-family: monospace;
+  color: var(--primary);
+}
+
+.microservice-status {
+  margin-top: calc(var(--spacing-unit) * 2);
+  padding: calc(var(--spacing-unit) * 2);
+  background: var(--background);
+  border-radius: var(--border-radius);
+  border-left: 4px solid var(--primary);
+}
+
+.microservice-status p {
+  margin-bottom: 4px;
+}
+
+.microservice-textarea {
+  width: 100%;
+  min-height: 120px;
+  padding: calc(var(--spacing-unit) * 1.5);
+  border: 1px solid #ddd;
+  border-radius: var(--border-radius);
+  font-size: 1rem;
+  font-family: var(--font-main);
+}
+
+.analytics-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: calc(var(--spacing-unit) * 2);
+  margin-bottom: calc(var(--spacing-unit) * 2);
+}
+
+.analytics-summary-card {
+  background: var(--white);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-card);
+  padding: calc(var(--spacing-unit) * 3);
+  text-align: center;
+}
+
+.analytics-summary-card h3 {
+  font-size: 1rem;
+  margin-bottom: calc(var(--spacing-unit) * 1);
+}
+
+.analytics-summary-card p {
+  max-width: none;
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.analytics-score {
+  font-size: 2rem !important;
+  color: var(--accent) !important;
+}
+
+/* === Restaurant analytics === */
+
+.restaurant-score-block {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing-unit) * 3);
+  margin-bottom: calc(var(--spacing-unit) * 3);
+  flex-wrap: wrap;
+}
+
+.restaurant-score-circle {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: 700;
+  box-shadow: var(--shadow-card);
+}
+
+.restaurant-score-description {
+  flex: 1;
+  min-width: 260px;
+}
+
+.restaurant-score-description p {
+  max-width: 80ch;
+}
+
+@media (max-width: 768px) {
+  .restaurant-score-block {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .restaurant-score-circle {
+    width: 130px;
+    height: 130px;
+    font-size: 1.7rem;
+  }
+}
+
+/* === Client restaurant rating === */
+
+.client-rating-badge {
+  display: inline-block;
+  min-width: 72px;
+  text-align: center;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.client-rating-positive {
+  background: #00a86b;
+}
+
+.client-rating-neutral {
+  background: #f0ad4e;
+}
+
+.client-rating-negative {
+  background: var(--accent);
+}
+
+.client-sentiment-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-weight: 600;
+}
+
+.client-sentiment-positive {
+  color: #00a86b;
+}
+
+.client-sentiment-neutral {
+  color: #f0ad4e;
+}
+
+.client-sentiment-negative {
+  color: var(--accent);
+}
+
+.text-center {
+  text-align: center;
+}
+
+/* === Client internal reviews === */
+
+.client-review-textarea {
+  width: 100%;
+  min-height: 140px;
+  padding: calc(var(--spacing-unit) * 1.5);
+  border: 1px solid #ddd;
+  border-radius: var(--border-radius);
+  font-size: 1rem;
+  font-family: var(--font-main);
+  resize: vertical;
+}
+
+.client-review-text {
+  max-width: 600px;
+  white-space: normal;
+  line-height: 1.5;
+>>>>>>> Stashed changes:react-laravel-front/src/styles.css
 }
