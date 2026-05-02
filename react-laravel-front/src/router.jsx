@@ -1,9 +1,9 @@
 import { createBrowserRouter, Navigate } from "react-router-dom";
-import DefaultLayout from "./components/DefaultLayout";
-import GuestLayout from "./components/GuestLayout";
-import Login from "./views/Login";
-import NotFound from "./views/NotFound";
-import Signup from "./views/Signup";
+import DefaultLayout from "./components/DefaultLayout.jsx";
+import GuestLayout from "./components/GuestLayout.jsx";
+import Login from "./views/Login.jsx";
+import NotFound from "./views/NotFound.jsx";
+import Signup from "./views/Signup.jsx";
 import Client from "./views/admin/Client.jsx";
 import ClientForm from "./views/admin/ClientForm.jsx";
 import AdminLayout from "./components/AdminLayout.jsx";
@@ -29,6 +29,10 @@ import DishesFormRestaurant from "./views/rerstaurant/DishesFormRestaurant.jsx";
 import IngredientFormRestaurant from "./views/rerstaurant/IngredientFormRestaurant.jsx";
 import RestaurantLayout from "./components/RestaurantLayout.jsx";
 import NoRegistration from "./views/NoRegistration.jsx";
+import ReviewSources from "./views/admin/ReviewSources.jsx";
+import AnalysisCriteria from "./views/admin/AnalysisCriteria.jsx";
+import RestaurantAnalytics from "./views/admin/RestaurantAnalytics.jsx";
+import RestaurantAnalyticsR from "./views/rerstaurant/RestaurantAnalytics.jsx";
 
 const router = createBrowserRouter([
   {
@@ -46,6 +50,10 @@ const router = createBrowserRouter([
       {
         path: 'profile/:id',
         element: <ProfileRestaurant key="restaurantCreate" />
+      },
+      {
+        path: 'analytics',
+        element: <RestaurantAnalyticsR />
       },
       {
         path: 'dishes',
@@ -187,6 +195,18 @@ const router = createBrowserRouter([
       {
         path: 'ingredients/:idIng',
         element: <IngredientForm key="ingredientCreate" />
+      },
+      {
+        path: 'review-sources',
+        element: <ReviewSources />
+      },
+      {
+        path: 'analytics-criteria',
+        element: <AnalysisCriteria />
+      },
+      {
+        path: 'restaurant-analytics',
+        element: <RestaurantAnalytics />
       },
       {
         path: 'dashboard',

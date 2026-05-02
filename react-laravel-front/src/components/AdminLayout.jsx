@@ -51,6 +51,9 @@ export default function AdminLayout() {
           <Link to="/admin/dishes">Блюда</Link>
           <Link to="/admin/ingredients">Ингредиенты</Link>
           <Link to="/admin/allergen">Аллергены</Link>
+          <Link to="/admin/review-sources">Источники отзывов</Link>
+          <Link to="/admin/analytics-criteria">Критерии аналитики</Link>
+          <Link to="/admin/restaurant-analytics">Аналитика ресторанов</Link>
           <Link to="/">Тест страница</Link>
         </nav>
       </aside>
@@ -61,7 +64,7 @@ export default function AdminLayout() {
           <span style={{ color: 'var(--text)' }}>{user.name}</span>
           <a onClick={onLogout} className="logout-link">Выйти</a>
         </header>
-        <div class="table-wrapper">
+        <div className="table-wrapper">
           <main>
             <Outlet />
           </main>

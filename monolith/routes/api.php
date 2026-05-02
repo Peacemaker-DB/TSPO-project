@@ -12,6 +12,7 @@ use App\Http\Controllers\DishesIngredientsController;
 use App\Http\Controllers\IngredientsAllergenController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\Internal\InternalDataController;
+use App\Http\Controllers\MicroserviceGatewayController;
 /*
 |--------------------------------------------------------------------------
 | API Routes
@@ -32,7 +33,8 @@ Route::prefix('user')->group(function () {
         Route::apiResource('dishes_ingredients', DishesIngredientsController::class);
         Route::apiResource('restaurant', RestaurantController::class);
         Route::post('/reviews', [ReviewController::class, 'store']);
-Route::get('/restaurants/{restaurant}/reviews', [ReviewController::class, 'restaurantReviews']);
+        Route::get('/restaurants/{restaurant}/reviews', [ReviewController::class, 'restaurantReviews']);
+        Route::get('/restaurants/{restaurant}/analytics/summary',[MicroserviceGatewayController::class, 'clientRestaurantSummary']);
         Route::apiResource('ingredients', IngredientsController::class);
         Route::apiResource('allergens', AllergenController::class);
         Route::post('/allergens/request-allergen', [AllergenController::class, 'requestAllergen']);
@@ -51,6 +53,7 @@ Route::prefix('restaurant')->group(function () {
         Route::apiResource('dishes', DishesController::class);
         Route::apiResource('restaurant', RestaurantController::class);
         Route::get('/reviews/me', [ReviewController::class, 'myRestaurantReviews']);
+        Route::get('/analytics/summary',[MicroserviceGatewayController::class, 'myRestaurantSummary']);
         Route::apiResource('ingredients', IngredientsController::class);
         Route::apiResource('dishes_ingredients', DishesIngredientsController::class);
         Route::apiResource('ingredients_allergens', IngredientsAllergenController::class);
@@ -80,23 +83,39 @@ Route::prefix('internal')
         Route::get('/restaurants/{restaurant}/reviews', [InternalDataController::class, 'restaurantReviews']);
     });
 
+Route::prefix('admin/gateway')
+    ->middleware(['auth:api', 'admin.user'])
+    ->group(function () {
+        Route::any('/parser/{path?}', [MicroserviceGatewayController::class, 'parser'])
+            ->where('path', '.*');
+
+        Route::any('/analytics/{path?}', [MicroserviceGatewayController::class, 'analytics'])
+            ->where('path', '.*');
+
+        Route::get(
+            '/restaurants/{restaurant}/analytics/details',
+            [MicroserviceGatewayController::class, 'adminRestaurantDetails']
+        );
+    });
+
 /*
 ИНСТРУКЦИЯ ПРОВЕРКИ:
 
-1. Проверить список маршрутов:
+1. Проверить маршруты:
+
    docker compose exec app php artisan route:list
 
-2. Должны появиться маршруты:
+2. Должны появиться:
 
-   POST api/user/reviews
-   GET  api/user/restaurants/{restaurant}/reviews
-   GET  api/restaurant/reviews/me
-   GET  api/internal/restaurants
-   GET  api/internal/restaurants/{restaurant}/reviews
+   GET  api/user/restaurants/{restaurant}/analytics/summary
+   GET  api/restaurant/analytics/summary
+   ANY  api/admin/gateway/parser/{path?}
+   ANY  api/admin/gateway/analytics/{path?}
+   GET  api/admin/gateway/restaurants/{restaurant}/analytics/details
 
-3. Если route:list падает с ошибкой Class not found,
-   проверь, что вверху routes/api.php добавлены:
+3. Клиент получает только summary.
 
-   use App\Http\Controllers\ReviewController;
-   use App\Http\Controllers\Internal\InternalDataController;
+4. Ресторан получает только свой summary.
+
+5. Админ может управлять parser/analytics через gateway-прокси.
 */

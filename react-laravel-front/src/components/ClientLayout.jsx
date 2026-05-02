@@ -4,10 +4,11 @@ import { useStateContext } from "../context/ContextProvider.jsx";
 import axiosClient from "../axios-client.js";
 import '../styles.css';
 
-export default function RestaurantLayout() {
-  const { user, token, setUser, setToken, notification } = useStateContext();
+export default function ClientLayout() {
+  const { token, setUser, setToken, notification } = useStateContext();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
+
   useEffect(() => {
     const handleScroll = () => {
       setShowScrollTop(window.pageYOffset > 200);
@@ -17,68 +18,90 @@ export default function RestaurantLayout() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
+
+  if (!token) {
+    return <Navigate to="/login" />;
+  }
 
   const toggleSidebar = () => {
     setSidebarOpen((prev) => !prev);
   };
 
-
-  if (!token) {
-    return <Navigate to="/restaurant/login" />
-  }
-
   const onLogout = ev => {
-    ev.preventDefault()
+    ev.preventDefault();
 
-    axiosClient.post('/restaurant/logout')
+    axiosClient.post('/user/logout')
       .then(() => {
-        setUser({})
-        setToken(null)
-      })
-  }
+        setUser({});
+        setToken(null);
+      });
+  };
 
   return (
     <div id="guestLayout">
       <header className="main-header">
         <h1 className="slocan">Web-сервис агрегации ресторанов и блюд для аллергиков</h1>
+
         <div className="user-type-switcher">
-          <span style={{ color: 'var(--text)' }}>{user.name}</span>
-          <a onClick={onLogout} className="logout-link">Выйти</a>
+          <button className="user-type-btn" onClick={onLogout}>Выйти</button>
         </div>
       </header>
 
       <div className="admin-layout">
         <aside className={`admin-sidebar ${sidebarOpen ? 'open' : ''}`}>
-          <h2 style={{ marginBottom: '20px', color: 'var(--white)' }}>Меню ресторана</h2>
+          <h2>Меню клиента</h2>
+
           <nav>
-            <Link to="/restaurant/dishes">Блюда</Link>
-            <Link to="/restaurant/profile">Профиль</Link>
+            <Link to="/client/dashboard">Рестораны</Link>
+            <Link to="/client/profile">Профиль</Link>
           </nav>
         </aside>
-        <button className="sidebar-toggle" onClick={toggleSidebar}>☰</button>
-        <div class="table-wrapper">
+
+        <button className="sidebar-toggle" onClick={toggleSidebar} aria-label="Меню">☰</button>
+
+        <div className="table-wrapper">
           <div className="admin-main">
             <main>
               <Outlet />
             </main>
           </div>
+
           {notification && <div className="notification">{notification}</div>}
+
           <button
             className={`scroll-to-top ${showScrollTop ? 'visible' : ''}`}
             onClick={scrollToTop}
             aria-label="Наверх"
-          >↑</button>
+          >
+            ↑
+          </button>
         </div>
       </div>
 
       <footer className="main-footer">
-        <p>© 2025 Web-сервис агрегации ресторанов и блюд для аллергиков. </p>
-        <p>Автор Борисов Денис Александрович ИКБО-02-21</p>
+        <p>© 2025 Web-сервис агрегации ресторанов и блюд для аллергиков.</p>
+        <p>Борисов Денис Александрович, ИКБО-02-21</p>
       </footer>
     </div>
-  )
+  );
 }
+
+/*
+ИНСТРУКЦИЯ ПРОВЕРКИ:
+
+1. Авторизоваться как клиент.
+
+2. Открыть:
+   http://localhost:3000/client/dashboard
+
+3. В левом меню должно быть:
+   - Рестораны
+   - Профиль
+
+4. Важно:
+   class заменён на className.
+   Это исправляет React-предупреждение.
+*/

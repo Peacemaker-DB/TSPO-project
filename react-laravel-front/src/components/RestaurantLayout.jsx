@@ -4,8 +4,8 @@ import { useStateContext } from "../context/ContextProvider.jsx";
 import axiosClient from "../axios-client.js";
 import '../styles.css';
 
-export default function ClientLayout() {
-  const { token, setUser, setToken, notification } = useStateContext();
+export default function RestaurantLayout() {
+  const { user, token, setUser, setToken, notification } = useStateContext();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
   useEffect(() => {
@@ -17,21 +17,24 @@ export default function ClientLayout() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-
-  if (!token) {
-    return <Navigate to="/login" />
-  }
   const toggleSidebar = () => {
     setSidebarOpen((prev) => !prev);
   };
+
+
+  if (!token) {
+    return <Navigate to="/restaurant/login" />
+  }
+
   const onLogout = ev => {
     ev.preventDefault()
 
-    axiosClient.post('/user/logout')
+    axiosClient.post('/restaurant/logout')
       .then(() => {
         setUser({})
         setToken(null)
@@ -43,23 +46,23 @@ export default function ClientLayout() {
       <header className="main-header">
         <h1 className="slocan">Web-сервис агрегации ресторанов и блюд для аллергиков</h1>
         <div className="user-type-switcher">
-          <button className="user-type-btn" onClick={onLogout}>Выйти</button>
+          <span style={{ color: 'var(--text)' }}>{user.name}</span>
+          <a onClick={onLogout} className="logout-link">Выйти</a>
         </div>
       </header>
 
       <div className="admin-layout">
         <aside className={`admin-sidebar ${sidebarOpen ? 'open' : ''}`}>
-          <h2>Меню ресторана</h2>
+          <h2 style={{ marginBottom: '20px', color: 'var(--white)' }}>Меню ресторана</h2>
           <nav>
-            <Link to="/client/dashboard">Рестораны</Link>
-            <Link to='/client/profile'>Профиль</Link>
+            <Link to="/restaurant/dishes">Блюда</Link>
+            <Link to="/restaurant/analytics">Аналитика отзывов</Link>
+            <Link to="/restaurant/profile">Профиль</Link>
           </nav>
         </aside>
-
-        <button className="sidebar-toggle" onClick={toggleSidebar} aria-label="Меню">☰</button>
+        <button className="sidebar-toggle" onClick={toggleSidebar}>☰</button>
         <div class="table-wrapper">
           <div className="admin-main">
-
             <main>
               <Outlet />
             </main>
@@ -74,9 +77,25 @@ export default function ClientLayout() {
       </div>
 
       <footer className="main-footer">
-        <p>© 2025 Web-сервис агрегации ресторанов и блюд для аллергиков.</p>
-        <p>Борисов Денис Александрович, ИКБО-02-21</p>
+        <p>© 2025 Web-сервис агрегации ресторанов и блюд для аллергиков. </p>
+        <p>Автор Борисов Денис Александрович ИКБО-02-21</p>
       </footer>
     </div>
   )
-}
+}/*
+ИНСТРУКЦИЯ ПРОВЕРКИ:
+
+1. Авторизоваться как ресторан.
+
+2. Открыть:
+   http://localhost:3000/restaurant/dishes
+
+3. В левом меню должна появиться ссылка:
+   Аналитика отзывов
+
+4. При нажатии должен открываться маршрут:
+   /restaurant/analytics
+
+5. Важно:
+   class заменён на className, потому что в React используется className.
+*/

@@ -23,7 +23,7 @@ class NlpClient
             })->values()->all(),
         ];
 
-        $response = Http::timeout(20)
+        $response = Http::timeout(120)
             ->acceptJson()
             ->post($this->url('/analyze'), $payload);
 

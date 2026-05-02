@@ -29,8 +29,8 @@ class RestaurantAuthController extends Controller
             'about' => $data['about'],
         ]);
 
-        Mail::to($restaurant->email)->send(new WelcomeRestaurant($restaurant));
-        Mail::to(env('ADMIN_EMAIL'))->send(new NewRestaurantRegistered($restaurant));
+       // Mail::to($restaurant->email)->send(new WelcomeRestaurant($restaurant));
+       // Mail::to(env('ADMIN_EMAIL'))->send(new NewRestaurantRegistered($restaurant));
 
         $token = JWTAuth::fromUser($restaurant);
 
