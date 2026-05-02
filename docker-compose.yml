@@ -83,6 +83,8 @@ services:
       - "8002:8000"
     volumes:
       - ./parser-service:/var/www/html
+      - parser_node_modules:/var/www/html/node_modules
+      - parser_playwright_cache:/root/.cache/ms-playwright
     depends_on:
       db:
         condition: service_healthy
@@ -166,7 +168,8 @@ services:
 
 volumes:
   dbdata:
-
+  parser_node_modules:
+  parser_playwright_cache:
     # ИНСТРУКЦИЯ ПРОВЕРКИ:
     #
     # 1. Запустить:

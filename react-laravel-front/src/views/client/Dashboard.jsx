@@ -214,6 +214,12 @@ function Dashboard() {
                           >
                             Безопасное меню этого ресторана
                           </Link>
+                          <Link
+                            to={`/client/restaurants/${restaurant.id}/reviews`}
+                            className="btn btn-primary"
+                          >
+                            Отзывы
+                          </Link>
                         </td>
                       </tr>
                     );

@@ -33,6 +33,7 @@ import ReviewSources from "./views/admin/ReviewSources.jsx";
 import AnalysisCriteria from "./views/admin/AnalysisCriteria.jsx";
 import RestaurantAnalytics from "./views/admin/RestaurantAnalytics.jsx";
 import RestaurantAnalyticsR from "./views/rerstaurant/RestaurantAnalytics.jsx";
+import ClientRestaurantReviews from "./views/client/ClientRestaurantReviews.jsx";
 
 const router = createBrowserRouter([
   {
@@ -86,6 +87,10 @@ const router = createBrowserRouter([
     path: '/client',
     element: <ClientLayout />,
     children: [
+      {
+        path: 'restaurants/:restaurantId/reviews',
+        element: <ClientRestaurantReviews />
+      },
       {
         path: 'profile',
         element: <ProfileClient />
